@@ -17,7 +17,7 @@ Location: Pakistan (UTC+5).
 
 ## In development
 
-- For Honor: Unchained: An offline, private server build of For Honor for PC, with a mod API (custom modes and UI), moveset editor (damage, speed, recovery, stamina, properties, synced to players), mixed armor customization across heroes, equipable Commander/Guardian/Captain/minion/hidden skins with playable boss movesets, LAN and private lobbies of up to 64 players, custom Arcade, retired events and a dev console. No release date yet; it will be free. A fan project, not affiliated with or endorsed by Ubisoft. [Support it on Gumroad](https://junaidirf.gumroad.com/l/kpstkb) or [follow it on X](https://x.com/JunaidIRF_/status/2128168062238982174).
+- For Honor: Unchained: An offline, private server build of For Honor for PC, with a mod API (game events, player state and custom UI), moveset editor (damage, speed, recovery, stamina, properties, synced to players), mixed armor customization across heroes, equipable Commander/Guardian/Captain/minion/hidden skins with playable boss movesets, LAN and private lobbies of up to 64 players, custom Arcade, retired events and a dev console. No release date yet; it will be free. A fan project, not affiliated with or endorsed by Ubisoft. [Support it on Gumroad](https://junaidirf.gumroad.com/l/kpstkb) or [follow it on X](https://x.com/JunaidIRF_/status/2128168062238982174).
 
 ## Released
 
