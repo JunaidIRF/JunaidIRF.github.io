@@ -2,7 +2,7 @@
 
 > Software & Game Developer, 3D Modeler & Animator, and Modder / Reverse Engineer. CS student working with C#, C++, Python, and Unity — building everything from backend APIs and native desktop applications to full 3D games with self-made assets. Available for freelance contracts and commissions on Upwork.
 
-Site: https://junaidirf.github.io/ — Main portfolio covering projects, links, and contact.
+Site: https://junaidirf.github.io/ — Main portfolio, a single page: For Honor: Unchained, ExecuDunk, Die to Possess, mods and tools, contact.
 Upwork Portfolio: https://junaidirf.github.io/upwork.html — Upwork-compliant version without direct off-platform contact info.
 Handle: JunaidIRF.
 Location: Pakistan (UTC+5).
@@ -14,6 +14,10 @@ Location: Pakistan (UTC+5).
 - **Desktop Software & Tools (C++, C#, Python)**: Native Windows desktop applications, GUI utilities (WinForms/WPF), multi-threaded systems, automation scripts, and custom launchers.
 - **Reverse Engineering & Modding**: Game modding via BepInEx (C#), binary disassembly and analysis, packet inspection, and custom hardware driver reverse engineering.
 - **Networking & Sockets**: Socket programming, P2P network tunneling, virtual LAN emulation, and real-time IPC bridges (e.g., Discord bot to Unity engine).
+
+## In development
+
+- For Honor: Unchained: An offline, private server build of For Honor for PC, with LAN and private lobbies of up to 64 players, custom Arcade, retired events and a dev console. No release date yet; it will be free. A fan project, not affiliated with or endorsed by Ubisoft. [Support it on Gumroad](https://junaidirf.gumroad.com/l/kpstkb) or [follow it on X](https://x.com/JunaidIRF_/status/2128168062238982174).
 
 ## Released
 

@@ -1,0 +1,2 @@
+# GitHub Pages: keep the notes and scripts out of the published site
+exclude: [AGENTS.md, CLAUDE.md, README.md, tools]
