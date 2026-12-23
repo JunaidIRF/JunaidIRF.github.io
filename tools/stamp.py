@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the ?v= fingerprint on every /assets/ link in the HTML pages.
 
-Run it after changing anything in assets/:  python3 stamp.py
+Run it after changing anything in assets/:  python3 tools/stamp.py
 Browsers cache the old file for a while, so a changed file needs a new link.
 The font is left out on purpose: site.css loads it by its plain address.
 """
@@ -9,7 +9,7 @@ import hashlib
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 LINK = re.compile(r'(/assets/[\w./-]+\.(?:css|js|webp|jpg|png|svg|mp4))(?:\?v=[0-9a-f]+)?')
 
 

@@ -4,6 +4,7 @@
    2. Clips further down load just before they scroll into view, play while
       visible and pause when clicked.
    3. Downloads are ordered so they never compete with what is on screen.
+   4. Headings, clips and cards arrive once as they scroll into view.
    Without this file the page still works: the menu is a list of links. */
 (function () {
   'use strict';
@@ -61,7 +62,11 @@
   var pics = Array.prototype.slice.call(document.querySelectorAll('img.lz'));
 
   function arm(el) {
-    if (el.tagName === 'IMG') { if (!el.getAttribute('src')) el.src = el.dataset.src; }
+    if (el.tagName === 'IMG') {
+      if (el.getAttribute('src')) return;
+      el.onload = el.onerror = function () { el.classList.add('got'); };
+      el.src = el.dataset.src;
+    }
     else if (!el.poster && el.dataset.poster) el.poster = el.dataset.poster;
   }
   function feed(v) {
@@ -300,17 +305,60 @@
       }, { threshold: [0, 0.12, 0.3] }).observe(heroEl);
       var rows = Array.prototype.slice.call(dock.querySelectorAll('li'));
       var secs = rows.map(function (li) { return document.getElementById(li.querySelector('a').hash.slice(1)); });
-      var strip = dock.querySelector('ol');
+      var strip = dock.querySelector('ol'), at = -1;
+      // the same white bar as the menu, sliding to the current section
+      var mark = document.createElement('li');
+      mark.className = 'bar';
+      mark.setAttribute('aria-hidden', 'true');
+      strip.appendChild(mark);
+      var moveMark = function (slide) {
+        if (at < 0) return;
+        var a = rows[at].querySelector('a');
+        if (!slide) mark.style.transition = 'none';
+        mark.style.width = a.offsetWidth + 'px';
+        mark.style.height = a.offsetHeight + 'px';
+        mark.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+        if (!slide) { void mark.offsetWidth; mark.style.transition = ''; }
+        mark.classList.add('set');
+      };
+      addEventListener('resize', function () { moveMark(false); });
+      if (document.fonts) document.fonts.ready.then(function () { moveMark(false); });
       strip.addEventListener('scroll', function () { strip.classList.toggle('slid', strip.scrollLeft > 4); }, { passive: true });
       var spy = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           if (!e.isIntersecting) return;
           var k = secs.indexOf(e.target);
           rows.forEach(function (li, i) { li.classList.toggle('on', i === k); });
-          if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: rows[k].offsetLeft - strip.offsetLeft - 34, behavior: reduce ? 'auto' : 'smooth' });
+          var slide = at >= 0;
+          at = k;
+          moveMark(slide);
+          if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: rows[k].offsetLeft - 34, behavior: reduce ? 'auto' : 'smooth' });
         });
       }, { rootMargin: '-35% 0px -60% 0px' });
       secs.forEach(function (sec) { spy.observe(sec); });
+    }
+
+    // Headings, clips and cards arrive as they scroll into view, once each
+    if (!reduce && 'IntersectionObserver' in window) {
+      var arrive = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+          e.target.classList.add('in');
+          arrive.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' }), wait = 0;
+      Array.prototype.forEach.call(document.querySelectorAll('.sec h2, .tile, .tools > li'), function (el) {
+        var it = el.tagName === 'H2' ? (el.querySelector('span') || el.querySelector('img')) : el;
+        if (it.tagName === 'IMG') it.classList.add('h-logo');
+        if (el.tagName !== 'H2') {
+          // neighbours in one row follow each other
+          var before = el.previousElementSibling;
+          wait = before && before.offsetTop === el.offsetTop ? wait + 0.06 : 0;
+          el.style.setProperty('--wait', wait.toFixed(2) + 's');
+        }
+        it.classList.add('rv');
+        arrive.observe(it);
+      });
     }
 
     // WhatsApp: the number is assembled here so it is not in the page source

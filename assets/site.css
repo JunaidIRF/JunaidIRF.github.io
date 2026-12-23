@@ -73,6 +73,7 @@ kbd {
 .home { display: inline-flex; align-items: baseline; gap: 11px; font-weight: 550; font-size: 17px; line-height: 1; }
 .home img { height: 26px; width: auto; filter: invert(1); }
 .top .who { color: var(--dim); font-size: 15px; line-height: 1; }
+.home, .top .who { white-space: nowrap; }
 
 .menu {
   position: absolute; z-index: 2;
@@ -229,11 +230,14 @@ video.clip { cursor: pointer; }
 /* ---------- Dock: the menu follows you down the page ---------- */
 .dock { position: fixed; z-index: 5; opacity: 0; visibility: hidden; transition: opacity .25s var(--ease), visibility 0s .25s; }
 .docked .dock { opacity: 1; visibility: visible; transition: opacity .25s var(--ease); }
-.dock ol { list-style: none; }
+.dock ol { list-style: none; position: relative; }
 .dock-home img { width: auto; filter: invert(1); }
 .dock li a { display: inline-block; color: var(--dim); font-weight: 500; transition: color .15s var(--ease); }
 .dock li a:hover { color: var(--ink); }
-.dock li.on a { background: var(--ink); color: var(--bg); }
+.dock li a { position: relative; z-index: 1; }
+.dock li.on a { color: var(--bg); }
+.dock .bar { visibility: hidden; margin: 0; }
+.dock .bar.set { visibility: inherit; }
 @media (min-width: 1181px) {
   .dock { top: var(--pad); left: var(--pad); width: 200px; }
   .dock-home { display: inline-block; margin-bottom: 30px; }
@@ -282,6 +286,7 @@ video.clip { cursor: pointer; }
 }
 @media (max-width: 760px) {
   :root { --item: 34px; }
+  .top .long { display: none; }
   .sec { padding-top: 96px; }
   .lede { font-size: 19px; }
   .acts { gap: 10px; }
@@ -303,7 +308,50 @@ video.clip { cursor: pointer; }
   .end { flex-direction: column-reverse; align-items: flex-start; gap: 18px; }
 }
 
+/* ---------- Motion ----------
+   Everything here is decoration. site.js adds .rv (waiting) and .in (seen),
+   and adds neither when the visitor asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* first screen: the menu fades in from the top item down */
+  .menu li, .line, .keys { animation: appear .4s var(--ease) backwards; }
+  .menu li:nth-child(2) { animation-delay: .05s; }
+  .menu li:nth-child(3) { animation-delay: .1s; }
+  .menu li:nth-child(4) { animation-delay: .15s; }
+  .menu li:nth-child(5) { animation-delay: .2s; }
+  .line, .keys { animation-delay: .28s; }
+
+  /* headings: the white bar wipes in from the left */
+  .sec h2 span.rv { clip-path: inset(0 100% 0 0); }
+  .sec h2 span.rv.in { clip-path: inset(0); transition: clip-path .5s var(--ease); }
+  /* clips and cards: a short rise */
+  .tile.rv, .tools li.rv, .h-logo.rv { opacity: 0; transform: translateY(18px); }
+  .tile.rv.in, .tools li.rv.in, .h-logo.rv.in { opacity: 1; transform: none; transition: opacity .5s var(--ease) var(--wait, 0s), transform .5s var(--ease) var(--wait, 0s); }
+
+  /* screenshots fade in once loaded instead of popping */
+  .js img.lz { opacity: 0; }
+  .js img.lz.got { opacity: 1; transition: opacity .35s var(--ease), transform .5s var(--ease); }
+
+  .btn .out, .more .out, .links .out { transition: transform .2s var(--ease); }
+  .btn:hover .out, .more a:hover .out, .links a:hover .out { transform: translate(2px, -2px); }
+}
+@keyframes appear { from { opacity: 0; } }
+
+/* say that a clip can be paused, when there is a mouse to do it with */
+@media (hover: hover) {
+  .media:not(.paused):has(> video.clip:hover)::after {
+    content: "Click to pause"; position: absolute; right: 12px; bottom: 12px;
+    padding: 5px 10px; background: rgba(18, 11, 9, .7); font-size: 13px; pointer-events: none;
+  }
+}
+
+@media print {
+  .rv, .js img.lz { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .stage > *, .bar, .menu .it, .dock, .dock li a, .btn, .tools img, .tools b, .links b, .mail a { transition: none; }
 }
+
+/* very narrow phones: no room beside the name */
+@media (max-width: 359px) { .top .who { display: none; } }
